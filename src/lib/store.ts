@@ -1,23 +1,23 @@
 import {create} from 'zustand';
+import Cookies from 'js-cookie';
+import {COOKIE_NAME} from './constants'
 
 interface AuthSate {
-  token: string | null;
   isAuthenticated: boolean;
   login: (token: string) => void;
   logout: () => void;
 }
 
 export const useAuthStore = create<AuthSate>((set) => ({
-  token: typeof window !== 'undefined' ? localStorage.getItem('access_token') : null,
-  isAuthenticated: typeof window !== 'undefined' ? !!localStorage.getItem('access_token') : false,
+  isAuthenticated: !!Cookies.get(COOKIE_NAME),
 
   login: (token: string) => {
-    localStorage.setItem('access_token', token);
-    set({token: token, isAuthenticated: true});
+    Cookies.set(COOKIE_NAME, token, {expires: 1});
+    set({isAuthenticated: true});
   },
 
   logout: () => {
-    localStorage.removeItem('access_token');
-    set({token: null, isAuthenticated: false});
-  },
-}));
+    Cookies.remove(COOKIE_NAME);
+    set({ isAuthenticated: false});
+  }
+}))

@@ -1,20 +1,26 @@
-'use client';
-import { Inter } from 'next/font/google';
-import './globals.css';
-import StyledComponentsRegistry from '@/src/components/AntdRegistry'; // Kiểm tra lại đường dẫn file này của bạn
-import AuthGuard from '@/src/components/AuthGuard';
+import type { Metadata } from "next";
+import { Inter } from "next/font/google";
+import "./globals.css";
+import StyledComponentsRegistry from "@/src/components/AntdRegistry";
 
-const inter = Inter({ subsets: ['latin'] });
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+const inter = Inter({ subsets: ["latin"] });
+
+export const metadata: Metadata = {
+  title: "LMS Admin Dashboard",
+  description: "Hệ thống quản lý khóa học",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
     <html lang="en">
       <body className={inter.className}>
         <StyledComponentsRegistry>
-           {/* AuthGuard bọc toàn bộ app ở đây */}
-           <AuthGuard>
-              {children}
-           </AuthGuard>
+          {children}
         </StyledComponentsRegistry>
       </body>
     </html>
